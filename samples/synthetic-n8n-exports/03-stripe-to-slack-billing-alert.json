@@ -1,0 +1,98 @@
+{
+  "id": "syn-wf-003",
+  "name": "[SYNTHETIC DEMO] Stripe Invoice Paid -> Slack Finance Alert",
+  "active": false,
+  "tags": [
+    {
+      "name": "synthetic-demo"
+    },
+    {
+      "name": "billing"
+    }
+  ],
+  "meta": {
+    "synthetic": true,
+    "note": "SYNTHETIC DEMO DATA — expected classification: UNAFFECTED"
+  },
+  "nodes": [
+    {
+      "id": "syn-unaff-1",
+      "name": "Stripe Paid Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        120,
+        240
+      ],
+      "parameters": {
+        "path": "synthetic-stripe-paid",
+        "httpMethod": "POST"
+      }
+    },
+    {
+      "id": "syn-unaff-2",
+      "name": "Format Billing Summary",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        380,
+        240
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "b1",
+              "name": "message",
+              "value": "Invoice paid",
+              "type": "string"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "syn-unaff-3",
+      "name": "Post Slack Finance Alert",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.2,
+      "position": [
+        640,
+        240
+      ],
+      "parameters": {
+        "resource": "message",
+        "operation": "post",
+        "channel": "#finance-alerts",
+        "text": "={{ $json.message }}"
+      }
+    }
+  ],
+  "connections": {
+    "Stripe Paid Webhook": {
+      "main": [
+        [
+          {
+            "node": "Format Billing Summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format Billing Summary": {
+      "main": [
+        [
+          {
+            "node": "Post Slack Finance Alert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

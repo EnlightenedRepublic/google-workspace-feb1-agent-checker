@@ -1,0 +1,152 @@
+{
+  "id": "syn-wf-001",
+  "name": "[SYNTHETIC DEMO] Client Support Gmail -> AI Triage & Vector Memory",
+  "active": false,
+  "tags": [
+    {
+      "name": "synthetic-demo"
+    },
+    {
+      "name": "client-production"
+    }
+  ],
+  "meta": {
+    "synthetic": true,
+    "note": "SYNTHETIC DEMO DATA — expected classification: MIGRATE_REQUIRED"
+  },
+  "nodes": [
+    {
+      "id": "syn-node-1",
+      "name": "Client Gmail Trigger",
+      "type": "n8n-nodes-base.gmailTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        120,
+        260
+      ],
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "simple": true
+      }
+    },
+    {
+      "id": "syn-node-2",
+      "name": "Normalize Email Payload",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        360,
+        260
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a1",
+              "name": "subject",
+              "value": "={{ $json.subject }}",
+              "type": "string"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "syn-node-3",
+      "name": "AI Support Triage Agent",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 1.7,
+      "position": [
+        620,
+        260
+      ],
+      "parameters": {
+        "text": "={{ $json.subject }}"
+      }
+    },
+    {
+      "id": "syn-node-4",
+      "name": "Google Workspace MCP Tool (Default Auto-Reg)",
+      "type": "@n8n/n8n-nodes-langchain.mcpClientTool",
+      "typeVersion": 1,
+      "position": [
+        620,
+        460
+      ],
+      "parameters": {
+        "sseEndpoint": "https://mcp.googleapis.com/workspace/gmail/sse",
+        "authentication": "oauth2",
+        "registerClientAutomatically": true
+      }
+    },
+    {
+      "id": "syn-node-5",
+      "name": "Client Long-Term Vector Store",
+      "type": "@n8n/n8n-nodes-langchain.vectorStorePinecone",
+      "typeVersion": 1,
+      "position": [
+        900,
+        260
+      ],
+      "parameters": {
+        "mode": "insert",
+        "pineconeIndex": "synthetic-client-emails"
+      }
+    }
+  ],
+  "connections": {
+    "Client Gmail Trigger": {
+      "main": [
+        [
+          {
+            "node": "Normalize Email Payload",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize Email Payload": {
+      "main": [
+        [
+          {
+            "node": "AI Support Triage Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Workspace MCP Tool (Default Auto-Reg)": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Support Triage Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Support Triage Agent": {
+      "main": [
+        [
+          {
+            "node": "Client Long-Term Vector Store",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "id": "syn-wf-002",
+  "name": "[SYNTHETIC DEMO] Internal-Only Ops Drive SOP Q&A",
+  "active": false,
+  "tags": [
+    {
+      "name": "synthetic-demo"
+    },
+    {
+      "name": "internal-only"
+    }
+  ],
+  "meta": {
+    "synthetic": true,
+    "deploymentScope": "internal",
+    "note": "SYNTHETIC DEMO DATA — expected classification: INTERNAL_EXCEPTION_REVIEW"
+  },
+  "nodes": [
+    {
+      "id": "syn-int-1",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        120,
+        240
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "syn-int-2",
+      "name": "Read Internal Drive SOPs",
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        360,
+        240
+      ],
+      "parameters": {
+        "resource": "file",
+        "operation": "download",
+        "fileId": "SYNTHETIC_INTERNAL_DOC_ID"
+      }
+    },
+    {
+      "id": "syn-int-3",
+      "name": "Internal SOP Summarizer",
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.4,
+      "position": [
+        620,
+        240
+      ],
+      "parameters": {
+        "text": "Summarize internal SOP changes."
+      }
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Read Internal Drive SOPs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Internal Drive SOPs": {
+      "main": [
+        [
+          {
+            "node": "Internal SOP Summarizer",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
