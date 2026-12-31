@@ -43,7 +43,7 @@ The included samples are synthetic demo workflows, not real client data.
 ## Need us to migrate & harden your production workflows in 7 days?
 
 Republic Ops offers a **$1,500 7-Day Install Sprint** to migrate and harden production n8n workflows:
-[https://www.enlightenedrepublic.tech/#install-sprint?utm_source=github&utm_medium=readme&utm_campaign=jan2027-scanners](https://www.enlightenedrepublic.tech/#install-sprint?utm_source=github&utm_medium=readme&utm_campaign=jan2027-scanners)
+[https://www.enlightenedrepublic.tech/?utm_source=github&utm_medium=readme&utm_campaign=jan2027-scanners#install-sprint](https://www.enlightenedrepublic.tech/?utm_source=github&utm_medium=readme&utm_campaign=jan2027-scanners#install-sprint)
 
 Free checker on Whop: [https://whop.com/republic-ops/workspace-feb1-migration-kit-free/](https://whop.com/republic-ops/workspace-feb1-migration-kit-free/)
 The Core ($197) and Agency ($297) kits add the full migration workflows, retention SQL, and agency handoff templates.
